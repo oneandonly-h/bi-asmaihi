@@ -165,7 +165,7 @@
     stage.innerHTML =
       '<div class="search-wrap">' +
       '<input type="text" class="search-input" id="searchInput" placeholder="ابحث بالاسم أو المعنى…" value="' +
-      escapeAttr(query) +
+      escapeHtml(query) +
       '" />' +
       "</div>" +
       '<div id="gridHolder"></div>';
@@ -342,8 +342,13 @@
     document.body.removeChild(ta);
   }
 
-  function escapeAttr(str) {
-    return String(str).replace(/"/g, "&quot;");
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   // ---------- routing ----------
